@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "name": "ATLife 2027 臺灣輔具暨長期照護大展",
+    "startDate": "2027-05-13",
+    "endDate": "2027-05-16",
+    "venue": "台北南港展覽館一館1樓",
+    "location": "國內",
+    "categories": ["輔具", "長照", "智慧醫療"],
+    "organizer": "財團法人臺灣輔具暨長期照護基金會 / 展昭國際",
+    "description": "臺灣規模最大的輔具暨長照專門展，聚焦長照3.0與智慧輔具科技，超過210家廠商、3000款輔具設備。",
+    "source": "南港展覽館 / 展昭",
+    "link": "https://www.chanchao.com.tw/ATLife/"
+  },
+  {
+    "id": 2,
+    "name": "2026台灣醫療科技展 (Healthcare Expo Taiwan)",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-06",
+    "venue": "台北南港展覽館1館",
+    "location": "國內",
+    "categories": ["智慧醫療", "遠距醫療", "精準醫療"],
+    "organizer": "生技醫療科技政策研究中心等",
+    "description": "亞太最強醫療X科技合作基地，聚焦智慧醫療、精準醫療與全齡健康，AI機器人與遠距醫療為主秀。",
+    "source": "南港展覽館 / 世貿檔期",
+    "link": "https://expo.taiwan-healthcare.org/"
+  },
+  {
+    "id": 3,
+    "name": "第七屆台北國際照顧博覽會 (Cares Expo)",
+    "startDate": "2026-10-01",
+    "endDate": "2026-10-03",
+    "venue": "台北南港展覽館1館",
+    "location": "國內",
+    "categories": ["長照", "輔具", "智慧醫療"],
+    "organizer": "侒可傳媒股份有限公司",
+    "description": "聚焦照顧產業、長期照護解決方案與智慧照顧科技。",
+    "source": "台北世貿中心檔期 / 南港",
+    "link": "https://www.tainex.com.tw/event"
+  },
+  {
+    "id": 4,
+    "name": "Medical Taiwan 台灣國際醫療暨健康照護展",
+    "startDate": "2026-06-25",
+    "endDate": "2026-06-27",
+    "venue": "台北世貿一館 / 南港相關",
+    "location": "國內",
+    "categories": ["遠距醫療", "智慧醫療", "輔具"],
+    "organizer": "外貿協會等",
+    "description": "展示遠距醫療、智慧醫材、健康照護創新應用。",
+    "source": "相關醫療展資訊",
+    "link": "https://www.medicaltaiwan.com.tw/"
+  },
+  {
+    "id": 5,
+    "name": "高齡健康產業博覽會",
+    "startDate": "2025-08-08",
+    "endDate": "2025-08-10",
+    "venue": "台北世貿一館",
+    "location": "國內",
+    "categories": ["長照", "遠距醫療", "智慧醫療"],
+    "organizer": "相關單位",
+    "description": "以「再青春」為主題，展示智慧量測、遠距照護與高齡健康解決方案。",
+    "source": "世貿相關資訊",
+    "link": "#"
+  },
+  {
+    "id": 6,
+    "name": "MEDICA 2026 (德國杜塞道夫國際醫療展)",
+    "startDate": "2026-11-16",
+    "endDate": "2026-11-19",
+    "venue": "德國杜塞道夫展覽中心",
+    "location": "國外",
+    "categories": ["智慧醫療", "遠距醫療", "輔具"],
+    "organizer": "Messe Düsseldorf",
+    "description": "全球最大醫療器材與技術展覽之一，涵蓋智慧醫療、遠距醫療與輔具創新。",
+    "source": "國際展覽參考",
+    "link": "https://www.medica.de/"
+  },
+  {
+    "id": 7,
+    "name": "Arab Health 2027",
+    "startDate": "2027-01-25",
+    "endDate": "2027-01-28",
+    "venue": "杜拜世界貿易中心",
+    "location": "國外",
+    "categories": ["智慧醫療", "遠距醫療"],
+    "organizer": "Informa Markets",
+    "description": "中東最大醫療展覽，涵蓋智慧醫療與遠距照護技術。",
+    "source": "國際展覽參考",
+    "link": "https://www.arabhealthonline.com/"
+  }
+]
