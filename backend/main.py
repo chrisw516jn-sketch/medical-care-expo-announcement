@@ -112,7 +112,21 @@ def trigger_scrape(db: Session = Depends(get_db), current_user: User = Depends(g
     db.commit()
     return {"added": added, "total": len(results)}
 
-# Seed admin on startup
+# Auto scrape on startup
+def auto_update_exhibitions(db):
+    try:
+        results = scrape_all()
+        added = 0
+        for data in results:
+            if not db.query(Exhibition).filter(Exhibition.title == data["title"]).first():
+                ex = Exhibition(**data)
+                db.add(ex)
+                added += 1
+        db.commit()
+        print(f"[Auto] Added {added} exhibitions")
+    except Exception as e:
+        print("[Auto] Error:", e)
+
 @app.on_event("startup")
 def startup():
     db = SessionLocal()
@@ -121,4 +135,5 @@ def startup():
         admin.set_password("admin123")
         db.add(admin)
         db.commit()
+    auto_update_exhibitions(db)
     db.close()
