@@ -4,6 +4,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 import os
+from pathlib import Path
 
 from backend.database import SessionLocal, engine
 from backend.models import Base, User, Exhibition
@@ -15,7 +16,8 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="醫療照護展覽公告系統")
 
 # Serve frontend
-app.mount("/static", StaticFiles(directory="../frontend"), name="static")
+frontend_path = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/static", StaticFiles(directory=str(frontend_path)), name="static")
 
 def get_db():
     db = SessionLocal()
@@ -26,7 +28,7 @@ def get_db():
 
 @app.get("/")
 def root():
-    return FileResponse("../frontend/index.html")
+    return FileResponse(str(frontend_path / "index.html"))
 
 @app.post("/api/login")
 def login(username: str, password: str, db: Session = Depends(get_db)):
@@ -72,6 +74,8 @@ def import_exhibitions(items: list, db: Session = Depends(get_db), current_user:
             added += 1
     db.commit()
     return {"added": added}
+
+@app.post("/api/scrape")
 def trigger_scrape(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     if not current_user.is_admin:
         raise HTTPException(status_code=403, detail="需要管理員權限")
