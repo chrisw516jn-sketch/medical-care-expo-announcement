@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if exhibition %}編輯展覽{% else %}新增展覽{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if exhibition %}編輯展覽{% else %}新增展覽{% endif %}</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">展覽名稱 *</label>
+    <input type="text" name="name" class="form-control" value="{{ exhibition.name if exhibition else '' }}" required>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">開始日期</label>
+      <input type="date" name="start_date" class="form-control" value="{{ exhibition.start_date if exhibition and exhibition.start_date else '' }}">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">結束日期</label>
+      <input type="date" name="end_date" class="form-control" value="{{ exhibition.end_date if exhibition and exhibition.end_date else '' }}">
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">場地</label>
+    <input type="text" name="venue" class="form-control" value="{{ exhibition.venue if exhibition else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">地點</label>
+    <select name="location" class="form-select">
+      <option value="國內" {% if exhibition and exhibition.location=='國內' %}selected{% endif %}>國內</option>
+      <option value="國外" {% if exhibition and exhibition.location=='國外' %}selected{% endif %}>國外</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">類別（逗號分隔，例如：輔具,長照,智慧醫療）</label>
+    <input type="text" name="categories" class="form-control" value="{{ exhibition.categories if exhibition else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">主辦單位</label>
+    <input type="text" name="organizer" class="form-control" value="{{ exhibition.organizer if exhibition else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">描述</label>
+    <textarea name="description" class="form-control" rows="3">{{ exhibition.description if exhibition else '' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">來源</label>
+    <input type="text" name="source" class="form-control" value="{{ exhibition.source if exhibition else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">連結</label>
+    <input type="url" name="link" class="form-control" value="{{ exhibition.link if exhibition else '' }}">
+  </div>
+  <button type="submit" class="btn btn-primary">儲存</button>
+  <a href="/admin" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}
