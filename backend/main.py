@@ -5,10 +5,10 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 import os
 
-from database import SessionLocal, engine
-from models import Base, User, Exhibition
-from auth import get_current_user, create_access_token
-from scraper import scrape_all
+from backend.database import SessionLocal, engine
+from backend.models import Base, User, Exhibition
+from backend.auth import get_current_user, create_access_token
+from backend.scraper import scrape_all
 
 Base.metadata.create_all(bind=engine)
 

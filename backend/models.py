@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Boolean, Date, Text
-from database import Base
+from backend.database import Base
 from passlib.context import CryptContext
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
