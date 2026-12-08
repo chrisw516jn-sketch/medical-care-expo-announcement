@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}展覽列表{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>醫療照護相關展覽（國內外）</h2>
+    <p class="text-muted">聚焦輔具、長照、遠距醫療、智慧醫療</p>
+  </div>
+</div>
+
+<form method="get" class="row g-3 mb-4 bg-white p-3 rounded shadow-sm">
+  <div class="col-md-4">
+    <input type="text" name="q" class="form-control" placeholder="搜尋名稱、地點、關鍵字..." value="{{ keyword }}">
+  </div>
+  <div class="col-md-2">
+    <select name="category" class="form-select">
+      <option value="">全部類別</option>
+      <option value="輔具" {% if category=='輔具' %}selected{% endif %}>輔具</option>
+      <option value="長照" {% if category=='長照' %}selected{% endif %}>長照</option>
+      <option value="遠距醫療" {% if category=='遠距醫療' %}selected{% endif %}>遠距醫療</option>
+      <option value="智慧醫療" {% if category=='智慧醫療' %}selected{% endif %}>智慧醫療</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select name="location" class="form-select">
+      <option value="">全部地點</option>
+      <option value="國內" {% if location=='國內' %}selected{% endif %}>國內</option>
+      <option value="國外" {% if location=='國外' %}selected{% endif %}>國外</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select name="sort" class="form-select">
+      <option value="date-asc" {% if sort=='date-asc' %}selected{% endif %}>日期由近到遠</option>
+      <option value="date-desc" {% if sort=='date-desc' %}selected{% endif %}>日期由遠到近</option>
+      <option value="name" {% if sort=='name' %}selected{% endif %}>名稱</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-primary w-100">搜尋</button>
+  </div>
+</form>
+
+{% if exhibitions %}
+  <div class="row">
+    {% for ex in exhibitions %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">{{ ex.name }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="mb-2">
+            {% for cat in ex.category_list() %}
+              <span class="badge badge-cat me-1">{{ cat }}</span>
+            {% endfor %}
+            <span class="badge badge-loc">{{ ex.location }}</span>
+          </div>
+          <p class="mb-1"><strong>日期：</strong>{{ ex.start_date or '待定' }} ～ {{ ex.end_date or '待定' }}</p>
+          <p class="mb-1"><strong>地點：</strong>{{ ex.venue }}</p>
+          <p class="mb-1"><strong>主辦：</strong>{{ ex.organizer }}</p>
+          <p class="text-muted small">{{ ex.description[:120] }}{% if ex.description|length > 120 %}...{% endif %}</p>
+          <p class="small text-muted">來源：{{ ex.source }}</p>
+        </div>
+        {% if ex.link %}
+        <div class="card-footer bg-transparent">
+          <a href="{{ ex.link }}" target="_blank" class="btn btn-sm btn-outline-primary">查看詳情</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info text-center">目前沒有符合條件的展覽</div>
+{% endif %}
+{% endblock %}
