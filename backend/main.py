@@ -1,0 +1,97 @@
+from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from sqlalchemy.orm import Session
+from datetime import datetime, timedelta
+import os
+
+from database import SessionLocal, engine
+from models import Base, User, Exhibition
+from auth import get_current_user, create_access_token
+from scraper import scrape_all
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="醫療照護展覽公告系統")
+
+# Serve frontend
+app.mount("/static", StaticFiles(directory="../frontend"), name="static")
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.get("/")
+def root():
+    return FileResponse("../frontend/index.html")
+
+@app.post("/api/login")
+def login(username: str, password: str, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.username == username).first()
+    if not user or not user.check_password(password):
+        raise HTTPException(status_code=401, detail="帳號或密碼錯誤")
+    token = create_access_token({"sub": user.username})
+    return {"access_token": token, "token_type": "bearer", "is_admin": user.is_admin}
+
+@app.get("/api/exhibitions")
+def list_exhibitions(
+    category: str = None,
+    location: str = None,
+    q: str = None,
+    db: Session = Depends(get_db)
+):
+    query = db.query(Exhibition)
+    if category:
+        query = query.filter(Exhibition.category == category)
+    if location:
+        query = query.filter(Exhibition.location.contains(location))
+    if q:
+        query = query.filter(Exhibition.title.contains(q))
+    return query.order_by(Exhibition.start_date.desc()).all()
+
+@app.post("/api/import")
+def import_exhibitions(items: list, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    if not current_user.is_admin:
+        raise HTTPException(status_code=403)
+    added = 0
+    for item in items:
+        if not db.query(Exhibition).filter(Exhibition.title == item.get("title")).first():
+            ex = Exhibition(
+                title=item.get("title"),
+                start_date=item.get("start_date"),
+                end_date=item.get("end_date"),
+                location=item.get("location"),
+                category=item.get("category", "智慧醫療"),
+                source=item.get("source", "手動"),
+                url=item.get("url", "")
+            )
+            db.add(ex)
+            added += 1
+    db.commit()
+    return {"added": added}
+def trigger_scrape(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    if not current_user.is_admin:
+        raise HTTPException(status_code=403, detail="需要管理員權限")
+    results = scrape_all()
+    added = 0
+    for data in results:
+        if not db.query(Exhibition).filter(Exhibition.title == data["title"]).first():
+            ex = Exhibition(**data)
+            db.add(ex)
+            added += 1
+    db.commit()
+    return {"added": added, "total": len(results)}
+
+# Seed admin on startup
+@app.on_event("startup")
+def startup():
+    db = SessionLocal()
+    if not db.query(User).filter(User.username == "admin").first():
+        admin = User(username="admin", is_admin=True)
+        admin.set_password("admin123")
+        db.add(admin)
+        db.commit()
+    db.close()
