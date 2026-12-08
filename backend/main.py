@@ -30,10 +30,16 @@ def get_db():
 def root():
     return FileResponse(str(frontend_path / "index.html"))
 
+from pydantic import BaseModel
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
 @app.post("/api/login")
-def login(username: str, password: str, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == username).first()
-    if not user or not user.check_password(password):
+def login(data: LoginRequest, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.username == data.username).first()
+    if not user or not user.check_password(data.password):
         raise HTTPException(status_code=401, detail="帳號或密碼錯誤")
     token = create_access_token({"sub": user.username})
     return {"access_token": token, "token_type": "bearer", "is_admin": user.is_admin}
