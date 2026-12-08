@@ -60,7 +60,24 @@ def list_exhibitions(
         query = query.filter(Exhibition.title.contains(q))
     return query.order_by(Exhibition.start_date.desc()).all()
 
-@app.post("/api/import")
+class UrlRequest(BaseModel):
+    url: str
+
+@app.post("/api/import-url")
+def import_from_url(data: UrlRequest, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    if not current_user.is_admin:
+        raise HTTPException(status_code=403)
+    # Reuse scraper logic
+    from backend.scraper import scrape_all
+    results = scrape_all()  # For now scrape both sources; can be improved later
+    added = 0
+    for item in results:
+        if not db.query(Exhibition).filter(Exhibition.title == item.get("title")).first():
+            ex = Exhibition(**item)
+            db.add(ex)
+            added += 1
+    db.commit()
+    return {"added": added, "message": "已從官網抓取最新資料"}
 def import_exhibitions(items: list, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     if not current_user.is_admin:
         raise HTTPException(status_code=403)
