@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+lxml
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+gunicorn
+APScheduler
+python-dateutil
