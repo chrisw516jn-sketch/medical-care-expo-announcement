@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}後台管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>展覽管理</h2>
+  <a href="/admin/exhibition/new" class="btn btn-success">新增展覽</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead>
+      <tr>
+        <th>名稱</th>
+        <th>日期</th>
+        <th>地點</th>
+        <th>類別</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ex in exhibitions %}
+      <tr>
+        <td>{{ ex.name }}</td>
+        <td>{{ ex.start_date or '-' }} ~ {{ ex.end_date or '-' }}</td>
+        <td>{{ ex.location }} / {{ ex.venue }}</td>
+        <td>{{ ex.categories }}</td>
+        <td>
+          <a href="/admin/exhibition/{{ ex.id }}/edit" class="btn btn-sm btn-outline-primary">編輯</a>
+          <form action="/admin/exhibition/{{ ex.id }}/delete" method="post" class="d-inline" onsubmit="return confirm('確定刪除？')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
