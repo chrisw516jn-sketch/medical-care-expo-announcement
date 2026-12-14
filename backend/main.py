@@ -15,14 +15,24 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="醫療照護展覽公告系統")
 
-# Serve frontend
-BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
-if not FRONTEND_DIR.exists():
-    # Render environment fallback
-    FRONTEND_DIR = Path("/opt/render/project/src/frontend")
+# Serve frontend (robust path handling)
+import os
+possible_paths = [
+    Path(__file__).resolve().parent.parent / "frontend",
+    Path("/opt/render/project/src/frontend"),
+    Path("frontend"),
+    Path("/workspace/artifacts/exhibition-system/frontend"),
+]
+FRONTEND_DIR = None
+for p in possible_paths:
+    if p.exists() and (p / "index.html").exists():
+        FRONTEND_DIR = p
+        break
 
-app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+if FRONTEND_DIR:
+    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+else:
+    print("WARNING: frontend directory not found")
 
 def get_db():
     db = SessionLocal()
@@ -33,7 +43,9 @@ def get_db():
 
 @app.get("/")
 def root():
-    return FileResponse(str(FRONTEND_DIR / "index.html"))
+    if FRONTEND_DIR:
+        return FileResponse(str(FRONTEND_DIR / "index.html"))
+    return {"message": "Frontend not found"}
 
 from pydantic import BaseModel
 
