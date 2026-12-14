@@ -28,3 +28,7 @@ class Exhibition(Base):
     source = Column(String)
     url = Column(String)
     description = Column(Text)
+    address = Column(String)
+    exhibitors = Column(Text)  # JSON string of exhibitor list
+    lat = Column(String)
+    lng = Column(String)
