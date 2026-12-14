@@ -19,6 +19,12 @@ VENUES = {
     "南港展覽館一館": {"address": "台北市南港區經貿二路1號", "lat": "25.0558", "lng": "121.6174"},
     "世貿": {"address": "台北市信義區信義路五段5號", "lat": "25.0339", "lng": "121.5654"},
     "世貿一館": {"address": "台北市信義區信義路五段5號", "lat": "25.0339", "lng": "121.5654"},
+    "高雄展覽館": {"address": "高雄市前鎮區成功二路39號", "lat": "22.6090", "lng": "120.3000"},
+    "台中世貿中心": {"address": "台中市西屯區臺灣大道四段1617號", "lat": "24.1830", "lng": "120.6410"},
+    "Las Vegas": {"address": "Las Vegas Convention Center", "lat": "36.1280", "lng": "-115.1530"},
+    "Düsseldorf": {"address": "Messe Düsseldorf", "lat": "51.2580", "lng": "6.7490"},
+    "Dubai": {"address": "Dubai World Trade Centre", "lat": "25.2280", "lng": "55.2860"},
+    "Tokyo": {"address": "Tokyo Big Sight", "lat": "35.6300", "lng": "139.7930"},
 }
 
 def get_venue_info(location):
@@ -103,6 +109,7 @@ def scrape_source(source):
 
 def get_seed_exhibitions():
     seeds = [
+        # 國內重要展覽
         {
             "title": "ATLife 臺灣輔具暨長期照護大展",
             "start_date": datetime(2027, 5, 13).date(),
@@ -111,8 +118,8 @@ def get_seed_exhibitions():
             "category": "輔具",
             "source": "官方",
             "url": "https://www.chanchao.com.tw/ATLife/",
-            "description": "全台最大輔具與長照雙主題展覽，匯聚國內外廠商展示最新輔具與智慧照護方案。",
-            "exhibitors": '["光星", "優能福祉", "上和勤", "台灣平安夜", "元健助聽器", "台灣福祉", "成昇", "強生醫療"]'
+            "description": "全台最大輔具與長照雙主題展覽。",
+            "exhibitors": '["光星", "優能福祉", "上和勤", "台灣平安夜", "元健助聽器"]'
         },
         {
             "title": "台北國際照顧博覽會 (Cares Expo Taipei)",
@@ -122,8 +129,8 @@ def get_seed_exhibitions():
             "category": "長照",
             "source": "官方",
             "url": "https://www.caresexpo.com/",
-            "description": "聚焦長期照顧、居家照顧與照顧科技的專業展覽。",
-            "exhibitors": '["各類長照機構", "居家服務業者", "照顧科技廠商"]'
+            "description": "聚焦長期照顧與照顧科技。",
+            "exhibitors": '["長照機構", "居家服務業者"]'
         },
         {
             "title": "台灣醫療科技展 (Healthcare+ Expo Taiwan)",
@@ -133,8 +140,8 @@ def get_seed_exhibitions():
             "category": "智慧醫療",
             "source": "官方",
             "url": "https://www.taiwan-healthcare.org/",
-            "description": "聚焦智慧醫療、精準醫療與全齡健康的大型展覽。",
-            "exhibitors": '["台大醫院", "長庚醫院", "北醫附醫", "國泰醫院", "各醫學中心"]'
+            "description": "聚焦智慧醫療與精準醫療。",
+            "exhibitors": '["台大醫院", "長庚醫院", "北醫附醫"]'
         },
         {
             "title": "Medical Taiwan 台灣醫療暨健康照護展",
@@ -144,19 +151,87 @@ def get_seed_exhibitions():
             "category": "智慧醫療",
             "source": "官方",
             "url": "https://www.medicaltaiwan.com.tw/",
-            "description": "以創新長照、智慧醫療及醫材為主軸的專業展覽。",
-            "exhibitors": '["國內外醫材廠商", "智慧照護設備商"]'
+            "description": "創新長照與智慧醫療展覽。",
+            "exhibitors": '["醫材廠商", "智慧照護設備商"]'
+        },
+        # 國內其他地區
+        {
+            "title": "高雄國際醫療器材展",
+            "start_date": datetime(2027, 4, 15).date(),
+            "end_date": datetime(2027, 4, 17).date(),
+            "location": "高雄展覽館",
+            "category": "智慧醫療",
+            "source": "官方",
+            "url": "https://www.kecc.com.tw/",
+            "description": "南台灣重要醫療器材與健康照護展覽。",
+            "exhibitors": '["南部醫材廠商"]'
         },
         {
-            "title": "高齡健康產業博覽會",
-            "start_date": datetime(2027, 8, 6).date(),
-            "end_date": datetime(2027, 8, 8).date(),
-            "location": "世貿一館",
+            "title": "台中長照與樂齡生活展",
+            "start_date": datetime(2027, 6, 10).date(),
+            "end_date": datetime(2027, 6, 12).date(),
+            "location": "台中世貿中心",
             "category": "長照",
             "source": "官方",
-            "url": "https://www.taiwan-healthcare.org/hats/",
-            "description": "以再青春為主題，展示高齡健康生活相關產品與服務。",
-            "exhibitors": '["高齡健康產品業者", "運動健身業者"]'
+            "url": "",
+            "description": "中部地區長照與樂齡相關展覽。",
+            "exhibitors": '["中部長照機構"]'
+        },
+        # 國外重要展覽
+        {
+            "title": "CES Healthcare (USA)",
+            "start_date": datetime(2027, 1, 9).date(),
+            "end_date": datetime(2027, 1, 12).date(),
+            "location": "Las Vegas, USA",
+            "category": "智慧醫療",
+            "source": "國際",
+            "url": "https://www.ces.tech/",
+            "description": "全球消費電子展中的健康醫療科技專區。",
+            "exhibitors": '["全球健康科技廠商"]'
+        },
+        {
+            "title": "Medica Düsseldorf (Germany)",
+            "start_date": datetime(2026, 11, 16).date(),
+            "end_date": datetime(2026, 11, 19).date(),
+            "location": "Düsseldorf, Germany",
+            "category": "智慧醫療",
+            "source": "國際",
+            "url": "https://www.medica.de/",
+            "description": "全球最大醫療器材與健康照護展覽。",
+            "exhibitors": '["全球醫材大廠"]'
+        },
+        {
+            "title": "Arab Health (Dubai)",
+            "start_date": datetime(2027, 1, 27).date(),
+            "end_date": datetime(2027, 1, 30).date(),
+            "location": "Dubai, UAE",
+            "category": "智慧醫療",
+            "source": "國際",
+            "url": "https://www.arabhealthonline.com/",
+            "description": "中東最大醫療展覽，涵蓋智慧醫療與長照。",
+            "exhibitors": '["國際醫材與照護廠商"]'
+        },
+        {
+            "title": "Aging Japan / Care Show Japan",
+            "start_date": datetime(2027, 4, 21).date(),
+            "end_date": datetime(2027, 4, 23).date(),
+            "location": "Tokyo, Japan",
+            "category": "長照",
+            "source": "國際",
+            "url": "https://www.aging-japan.com/",
+            "description": "日本重要高齡與長期照護展覽。",
+            "exhibitors": '["日本長照與輔具廠商"]'
+        },
+        {
+            "title": "REHACARE Düsseldorf",
+            "start_date": datetime(2026, 9, 30).date(),
+            "end_date": datetime(2026, 10, 3).date(),
+            "location": "Düsseldorf, Germany",
+            "category": "輔具",
+            "source": "國際",
+            "url": "https://www.rehacare.de/",
+            "description": "全球重要輔具與復健展覽。",
+            "exhibitors": '["國際輔具廠商"]'
         }
     ]
     for s in seeds:
