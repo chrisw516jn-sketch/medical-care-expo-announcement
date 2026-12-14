@@ -19,11 +19,6 @@
 - **前端**：Bootstrap 5
 - **爬蟲**：requests + BeautifulSoup
 
-## 預設帳號
-
-- 帳號：`admin`
-- 密碼：`admin123`
-
 ## 部署
 
 已部署於 Render：  
