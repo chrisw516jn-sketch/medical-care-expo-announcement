@@ -16,8 +16,13 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="醫療照護展覽公告系統")
 
 # Serve frontend
-frontend_path = Path(__file__).resolve().parent.parent / "frontend"
-app.mount("/static", StaticFiles(directory=str(frontend_path)), name="static")
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+if not FRONTEND_DIR.exists():
+    # Render environment fallback
+    FRONTEND_DIR = Path("/opt/render/project/src/frontend")
+
+app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 
 def get_db():
     db = SessionLocal()
@@ -28,7 +33,7 @@ def get_db():
 
 @app.get("/")
 def root():
-    return FileResponse(str(frontend_path / "index.html"))
+    return FileResponse(str(FRONTEND_DIR / "index.html"))
 
 from pydantic import BaseModel
 
